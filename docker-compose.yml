@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: doctornobat_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: doctornobat_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: doctornobat_strong_password_123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d doctornobat_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: doctornobat_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SECRET_KEY: prod-secret-key-change-this-to-random-string-987654321
+      DEBUG: "False"
+      ALLOWED_HOSTS: "*"
+      DATABASE_URL: postgres://postgres:doctornobat_strong_password_123@db:5432/doctornobat_db
+      CORS_ALLOW_ALL_ORIGINS: "True"
+    volumes:
+      - media_volume:/app/media
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    container_name: doctornobat_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    volumes:
+      - media_volume:/usr/share/nginx/media:ro
+
+volumes:
+  postgres_data:
+  media_volume:

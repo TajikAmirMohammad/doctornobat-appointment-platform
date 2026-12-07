@@ -1,0 +1,56 @@
+# Python & Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+ENV/
+db.sqlite3
+db.sqlite3-journal
+*.log
+local_settings.py
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Media & Static files (generated/uploaded)
+backend/media/
+backend/staticfiles/
+staticfiles/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Node & React (Frontend)
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Docker & Local Volumes / SSL
+*.pem
+*.key
+certbot/
+postgres_data/
+
+# Frontend build / 
+dist/
+build/
+.eslintcache
